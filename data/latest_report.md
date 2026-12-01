@@ -1,6 +1,6 @@
-# Project Emergence — Research Cycle 21
+# Project Emergence — Research Cycle 22
 
-Time (UTC): 2026-11-29T21:26:54+00:00
+Time (UTC): 2026-12-01T04:11:21+00:00
 
 Engine version: 2.3.1
 
@@ -10,18 +10,18 @@ Engine version: 2.3.1
 |---|---:|
 | reactive | 25.0% |
 | memory_only | 68.8% |
-| workspace | 88.8% |
-| workspace_no_goal | 30.7% |
+| workspace | 90.9% |
+| workspace_no_goal | 32.6% |
 | workspace_small | 68.8% |
 
 ## Bounded hypothesis
 
 - Origin: AI Research Director (API)
-- Hypothesis: Increasing memory capacity from 16 to 24 will improve overall accuracy on the benchmark by allowing the architecture to retain more contextual information, thereby enhancing relational reasoning.
+- Hypothesis: Increasing memory capacity to 24 will improve overall accuracy by enabling the model to store more intermediate representations, thereby enhancing performance on relational and revision tasks.
 - Intervention: `memory_capacity=24`
-- Unmodified workspace control: 88.8%
+- Unmodified workspace control: 90.9%
 - Intervened model: 99.5%
-- Difference: +10.7% (384 same-seed trials)
+- Difference: +8.6% (384 same-seed trials)
 
 ### Default workspace settings
 
@@ -40,7 +40,7 @@ Engine version: 2.3.1
 | 5 | 100.0% |
 
 - Paired slots 5 minus slots 3: +16.7%
-- Synthetic-case bootstrap 95% interval: [+13.5%, +20.2%]
+- Synthetic-case bootstrap 95% interval: [+13.1%, +20.0%]
 - Caveat: Capacity effects are expected on synthetically constructed multi-fact chains.
 
 ## Memory retention stress test (new)
@@ -57,13 +57,9 @@ Engine version: 2.3.1
 
 - Caveat: An event falling out of a bounded FIFO memory is a designed capacity limit, not real-world evidence.
 
-## AI Critic
+## Provider warning
 
-The reported accuracy jump from 0.888 to 0.9948 is unusually large for a modest increase in memory capacity and may reflect overfitting or a statistical artifact. The candidate_per_seed list shows only two seeds achieving perfect accuracy, suggesting high variance. The stress suite indicates a linear trend with memory capacity, but the sample size per capacity (480 cases) may not capture rare failure modes. Confounds include potential changes in other hyperparameters (workspace_slots, goal_weight) that were not held constant. The prediction cited a modest 0.8333 increase, yet the observed result far exceeds this, raising questions about measurement consistency. No causal mechanism linking memory capacity to relational reasoning is demonstrated; the improvement could stem from increased model capacity or training dynamics.
-
-Conclusion: The evidence is insufficient to claim that increasing memory capacity from 16 to 24 reliably improves benchmark accuracy. The observed performance boost may be due to uncontrolled variables or statistical noise.
-
-Next question: What statistical tests were performed to assess the significance of the accuracy difference, and how were hyperparameters other than memory_capacity controlled across trials?
+Critic unavailable: HTTP 400; metrics still valid
 
 ## Limitations
 
@@ -72,4 +68,4 @@ Synthetic functional tests only. Not evidence of subjective consciousness or aut
 Generated benchmarks are capacity probes, not independent intelligence assessments.
 Model dialogue, if enabled, only proposes/reviews fixed experiments; it cannot edit or execute code.
 
-Audit digest: `3636869b96414f6e10f53b6b2cab23f019c206ee3cb4864d609e2acd370b1949`
+Audit digest: `7620451d7197c106d976d0c6d9c172543e6368994be46def97cd53a03a9e26be`
