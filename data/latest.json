@@ -1,18 +1,18 @@
 {
-  "ai_mode": "AI director enabled; critic unavailable",
+  "ai_mode": "AI director and critic enabled",
   "base_models": {
     "memory_only": {
-      "mean_accuracy": 0.6875,
+      "mean_accuracy": 0.7006,
       "per_seed_accuracy": [
-        0.7083,
         0.6771,
-        0.6667,
-        0.6979
+        0.6875,
+        0.7188,
+        0.7188
       ],
       "task_accuracy": {
-        "direct": 0.8229,
+        "direct": 0.9062,
         "relational": 0.0,
-        "revision": 0.9271,
+        "revision": 0.8958,
         "unknown": 1.0
       }
     },
@@ -32,70 +32,74 @@
       }
     },
     "workspace": {
-      "mean_accuracy": 0.9088,
+      "mean_accuracy": 0.9193,
       "per_seed_accuracy": [
-        0.9167,
-        0.9167,
-        0.9062,
-        0.8958
+        0.9271,
+        0.8854,
+        0.9271,
+        0.9375
       ],
       "task_accuracy": {
-        "direct": 0.8229,
-        "relational": 0.8854,
-        "revision": 0.9271,
+        "direct": 0.9062,
+        "relational": 0.875,
+        "revision": 0.8958,
         "unknown": 1.0
       }
     },
     "workspace_no_goal": {
-      "mean_accuracy": 0.3256,
+      "mean_accuracy": 0.3047,
       "per_seed_accuracy": [
-        0.3021,
+        0.2812,
+        0.2917,
         0.3438,
-        0.3021,
-        0.3542
+        0.3021
       ],
       "task_accuracy": {
-        "direct": 0.1458,
-        "relational": 0.0417,
-        "revision": 0.1146,
+        "direct": 0.0938,
+        "relational": 0.0312,
+        "revision": 0.0937,
         "unknown": 1.0
       }
     },
     "workspace_small": {
-      "mean_accuracy": 0.6875,
+      "mean_accuracy": 0.7006,
       "per_seed_accuracy": [
-        0.7083,
         0.6771,
-        0.6667,
-        0.6979
+        0.6875,
+        0.7188,
+        0.7188
       ],
       "task_accuracy": {
-        "direct": 0.8229,
+        "direct": 0.9062,
         "relational": 0.0,
-        "revision": 0.9271,
+        "revision": 0.8958,
         "unknown": 1.0
       }
     }
   },
-  "critic": null,
-  "cycle": 22,
-  "date_utc": "2026-12-01T04:11:21+00:00",
-  "error": "Critic unavailable: HTTP 400; metrics still valid",
+  "critic": {
+    "conclusion": "The experiment suggests a positive trend with higher memory capacity, but the evidence is insufficient to confirm the hypothesis. Further trials with larger sample sizes, multiple random seeds, and rigorous statistical analysis are needed before claiming a causal effect.",
+    "critique": "The reported 7.8% absolute gain in overall accuracy (from 0.9193 to 0.9974) is impressive, but the data set is small: only 384 trials and a single seed shows perfect accuracy. The candidate_per_seed list contains a 0.9896 value, indicating variability. Moreover, the stress suite shows that memory_capacity_accuracy only reaches 0.8333 at 24, far below the claimed 0.95. The control and candidate configurations differ in more than just memory_capacity (workspace_slots and goal_weight are unchanged, but the stress suite suggests other factors may influence performance). Without a proper statistical test (e.g., confidence intervals, p‑values) and replication across multiple seeds, the improvement could be due to random chance or overfitting. The hypothesis that increased memory directly causes better relational task performance is plausible, yet the evidence is limited and confounded by the small sample size and lack of variance reporting.",
+    "next_question": "What statistical tests were performed to assess the significance of the accuracy difference, and how many independent seeds were used in the full experiment?"
+  },
+  "cycle": 23,
+  "date_utc": "2026-12-02T11:58:40+00:00",
+  "error": null,
   "intervention": {
-    "candidate_accuracy": 0.9948,
+    "candidate_accuracy": 0.9974,
     "candidate_per_seed": [
       1.0,
       1.0,
-      0.9792,
-      1.0
+      1.0,
+      0.9896
     ],
-    "control_accuracy": 0.9088,
+    "control_accuracy": 0.9193,
     "control_config": {
       "goal_weight": 3.0,
       "memory_capacity": 16,
       "workspace_slots": 3
     },
-    "difference": 0.086,
+    "difference": 0.0781,
     "n_trials": 384,
     "parameter": "memory_capacity",
     "value": 24
@@ -160,28 +164,28 @@
     },
     "limitation": "An event falling out of a bounded FIFO memory is a designed capacity limit, not real-world evidence.",
     "n_cases": 480,
-    "seed": 20287244
+    "seed": 20286231
   },
-  "previous_digest": "3636869b96414f6e10f53b6b2cab23f019c206ee3cb4864d609e2acd370b1949",
+  "previous_digest": "7620451d7197c106d976d0c6d9c172543e6368994be46def97cd53a03a9e26be",
   "project": "Project Emergence: bounded functional cognitive architecture testbed",
   "proposal": {
-    "hypothesis": "Increasing memory capacity to 24 will improve overall accuracy by enabling the model to store more intermediate representations, thereby enhancing performance on relational and revision tasks.",
+    "hypothesis": "Increasing memory capacity from 16 to 24 will improve the model’s ability to solve relational tasks, reflected in higher overall accuracy.",
     "origin": "AI Research Director (API)",
     "parameter": "memory_capacity",
-    "prediction": "Mean accuracy will rise from 0.9088 to approximately 0.8333, with task accuracies for relational and revision approaching 0.9 and 0.95 respectively.",
+    "prediction": "The mean accuracy will rise from 0.9193 to approximately 0.95, with relational task accuracy increasing from 0.875 to around 0.95.",
     "value": 24
   },
   "proposal_rejections": [],
-  "record_digest": "7620451d7197c106d976d0c6d9c172543e6368994be46def97cd53a03a9e26be",
+  "record_digest": "8dac0a544a8cdc167022f90bcc3535f3e2ccaf3adb3dfe597dea319f02d97fe8",
   "reviewed_policy": null,
   "scientific_caveat": "Synthetic functional tests only. Not evidence of subjective consciousness or autonomous agency.",
   "seed_design": {
     "seed_rule_fixed_in_source": true,
     "seeds": [
-      20284197,
-      20284334,
-      20284471,
-      20284608
+      20285246,
+      20285383,
+      20285520,
+      20285657
     ],
     "trials_per_seed": 96
   },
@@ -247,10 +251,10 @@
     "limitation": "Capacity effects are expected on synthetically constructed multi-fact chains.",
     "n_cases": 480,
     "paired_95pct_bootstrap_ci_5_minus_3": [
-      0.1313,
-      0.2
+      0.1333,
+      0.1979
     ],
     "paired_slots_5_minus_3": 0.1667,
-    "seed": 20284540
+    "seed": 20283495
   }
 }
