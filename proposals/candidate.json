@@ -1,0 +1,134 @@
+{
+  "candidate_mean_accuracy": 1.0,
+  "candidate_spec": {
+    "attention_policy": "goal_diversity",
+    "goal_weight": 4,
+    "memory_capacity": 24,
+    "memory_policy": "salience",
+    "workspace_slots": 4
+  },
+  "control_mean_accuracy": 0.9036,
+  "difference": 0.0964,
+  "generated_at_utc": "2026-12-04T21:38:20+00:00",
+  "hypothesis": "Using salience-based memory with goal-diversity attention and larger memory/workspace will raise relational task accuracy compared to the baseline (goal_weight=3, memory_capacity=16, workspace_slots=3).",
+  "limitations": [
+    "These are synthetic tasks; differences do not imply consciousness.",
+    "Experimental policy choices are restricted to preimplemented algorithms.",
+    "This is a proposal only; it must not be auto-merged or run against secrets.",
+    "The held-out generator is related to the training/test generator; no external validity is claimed."
+  ],
+  "origin": "AI design proposal (API)",
+  "per_seed": [
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.9583,
+        "brier_asserted": 0.0443,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 0.9167,
+          "revision": 0.9167,
+          "unknown": 1.0
+        },
+        "coverage": 0.7083,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 813525
+    },
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.8229,
+        "brier_asserted": 0.0434,
+        "by_task": {
+          "direct": 0.7083,
+          "relational": 0.7083,
+          "revision": 0.875,
+          "unknown": 1.0
+        },
+        "coverage": 0.5729,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 813926
+    },
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.9062,
+        "brier_asserted": 0.0471,
+        "by_task": {
+          "direct": 0.8333,
+          "relational": 0.9583,
+          "revision": 0.8333,
+          "unknown": 1.0
+        },
+        "coverage": 0.6562,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 814327
+    },
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.9271,
+        "brier_asserted": 0.0453,
+        "by_task": {
+          "direct": 0.875,
+          "relational": 0.9167,
+          "revision": 0.9167,
+          "unknown": 1.0
+        },
+        "coverage": 0.6771,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 814728
+    }
+  ],
+  "prediction": "Relational accuracy will increase by at least 0.05, reaching \u22650.8625 while overall accuracy improves by \u22650.02.",
+  "research_cycle_evaluated": 25,
+  "warnings": []
+}
