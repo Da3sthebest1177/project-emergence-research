@@ -2,17 +2,17 @@
   "ai_mode": "AI director and critic enabled",
   "base_models": {
     "memory_only": {
-      "mean_accuracy": 0.7188,
+      "mean_accuracy": 0.7057,
       "per_seed_accuracy": [
+        0.6667,
         0.7188,
-        0.7188,
-        0.7188,
-        0.7188
+        0.7292,
+        0.7083
       ],
       "task_accuracy": {
-        "direct": 0.9375,
+        "direct": 0.8958,
         "relational": 0.0,
-        "revision": 0.9375,
+        "revision": 0.9271,
         "unknown": 1.0
       }
     },
@@ -32,77 +32,77 @@
       }
     },
     "workspace": {
-      "mean_accuracy": 0.9323,
+      "mean_accuracy": 0.9271,
       "per_seed_accuracy": [
-        0.9688,
-        0.9271,
-        0.9167,
-        0.9167
+        0.8958,
+        0.9479,
+        0.9375,
+        0.9271
       ],
       "task_accuracy": {
-        "direct": 0.9375,
-        "relational": 0.8542,
-        "revision": 0.9375,
+        "direct": 0.8958,
+        "relational": 0.8854,
+        "revision": 0.9271,
         "unknown": 1.0
       }
     },
     "workspace_no_goal": {
-      "mean_accuracy": 0.3359,
+      "mean_accuracy": 0.3177,
       "per_seed_accuracy": [
-        0.3229,
-        0.3229,
-        0.3229,
-        0.375
+        0.2917,
+        0.2917,
+        0.3333,
+        0.3542
       ],
       "task_accuracy": {
-        "direct": 0.1875,
-        "relational": 0.0209,
+        "direct": 0.125,
+        "relational": 0.0104,
         "revision": 0.1354,
         "unknown": 1.0
       }
     },
     "workspace_small": {
-      "mean_accuracy": 0.7188,
+      "mean_accuracy": 0.7057,
       "per_seed_accuracy": [
+        0.6667,
         0.7188,
-        0.7188,
-        0.7188,
-        0.7188
+        0.7292,
+        0.7083
       ],
       "task_accuracy": {
-        "direct": 0.9375,
+        "direct": 0.8958,
         "relational": 0.0,
-        "revision": 0.9375,
+        "revision": 0.9271,
         "unknown": 1.0
       }
     }
   },
   "critic": {
-    "conclusion": "The intervention shows a correlation between higher memory capacity and improved relational task accuracy, but causality is not established due to confounding variables and lack of statistical significance testing. The results are promising but require controlled replication before claiming a definitive effect.",
-    "critique": "The reported 5.99% absolute gain (from 0.9323 to 0.9922) is impressive but the experiment lacks a proper statistical test; the per‑seed accuracies show high variance (e.g., 0.9688). The control and candidate configurations differ in more than just memory_capacity (workspace_slots and goal_weight are fixed, but the stress suite shows varying workspace capacities), so attributing the improvement solely to memory capacity is confounded. The stress suite indicates a monotonic trend with memory, yet the jump from 16 to 24 is modest (0.6667 to 0.8333) and may be due to random fluctuations or other hyperparameters. Additionally, the overall mean accuracy prediction (0.97) was not met (observed 0.9922), suggesting the hypothesis over‑estimated the effect. The data also do not rule out that the increase is due to better sampling or training dynamics rather than memory per se.",
-    "next_question": "What statistical tests were performed to assess the significance of the accuracy difference, and were other hyperparameters held constant across the control and candidate runs?"
+    "conclusion": "The intervention appears to improve overall accuracy, but the evidence is limited by potential confounds, lack of statistical rigor, and absence of task‑specific analysis. The claim of perfect relational task solving is not convincingly supported.",
+    "critique": "The reported 100% accuracy across all seeds is suspiciously perfect and may indicate overfitting or a ceiling effect in the evaluation suite. The stress tests show a monotonic increase with memory capacity, but the sample sizes per capacity (e.g., 480 cases) may be insufficient to rule out random chance. Moreover, the control configuration differs in workspace_slots and goal_weight, which could confound attribution of the improvement solely to memory_capacity. The hypothesis claims a *perfect* solution, yet the metrics only report mean accuracy; variance, confidence intervals, or statistical tests are absent. Without evidence that relational tasks were the limiting factor, the claim that memory alone enables perfect performance remains speculative.",
+    "next_question": "What statistical tests were performed to confirm that the 0.0729 accuracy gain is significant, and how were relational task accuracies isolated from other task types?"
   },
-  "cycle": 28,
-  "date_utc": "2026-12-08T03:09:42+00:00",
+  "cycle": 29,
+  "date_utc": "2026-12-09T00:18:27+00:00",
   "error": null,
   "intervention": {
-    "candidate_accuracy": 0.9922,
+    "candidate_accuracy": 1.0,
     "candidate_per_seed": [
       1.0,
       1.0,
-      0.9688,
+      1.0,
       1.0
     ],
-    "control_accuracy": 0.9323,
+    "control_accuracy": 0.9271,
     "control_config": {
       "goal_weight": 3.0,
       "memory_capacity": 16,
       "workspace_slots": 3
     },
-    "difference": 0.0599,
+    "difference": 0.0729,
     "n_trials": 384,
     "parameter": "memory_capacity",
-    "value": 24
+    "value": 32
   },
   "memory_stress": {
     "capacities": {
@@ -164,28 +164,28 @@
     },
     "limitation": "An event falling out of a bounded FIFO memory is a designed capacity limit, not real-world evidence.",
     "n_cases": 480,
-    "seed": 20289426
+    "seed": 20288509
   },
-  "previous_digest": "ac571b2481e56fdc1603d957719137ea6b3c5e52b811adf2ee85196d1c960184",
+  "previous_digest": "4e1edd936c5007637139899f759f2cf65e70d5e2e328cc4009573cc8342c4447",
   "project": "Project Emergence: bounded functional cognitive architecture testbed",
   "proposal": {
-    "hypothesis": "Increasing memory capacity to 24 will improve relational task performance by allowing the model to store more intermediate representations, thereby reducing errors in multi-step reasoning.",
+    "hypothesis": "Increasing memory capacity to 32 will enable the workspace architecture to perfectly solve relational tasks, raising overall accuracy to 1.0.",
     "origin": "AI Research Director (API)",
     "parameter": "memory_capacity",
-    "prediction": "Mean accuracy on the relational subtask will rise from 0.8542 to at least 0.95, while overall mean accuracy will increase from 0.9323 to approximately 0.97.",
-    "value": 24
+    "prediction": "The mean accuracy will rise from 0.9271 to 1.0, with relational task accuracy reaching 1.0 across all seeds.",
+    "value": 32
   },
   "proposal_rejections": [],
-  "record_digest": "4e1edd936c5007637139899f759f2cf65e70d5e2e328cc4009573cc8342c4447",
+  "record_digest": "f97667011dc34239ef100be12b153555bf386ce4cbd34318ff428e8a73292f98",
   "reviewed_policy": null,
   "scientific_caveat": "Synthetic functional tests only. Not evidence of subjective consciousness or autonomous agency.",
   "seed_design": {
     "seed_rule_fixed_in_source": true,
     "seeds": [
-      20290491,
-      20290628,
-      20290765,
-      20290902
+      20291540,
+      20291677,
+      20291814,
+      20291951
     ],
     "trials_per_seed": 96
   },
@@ -252,9 +252,9 @@
     "n_cases": 480,
     "paired_95pct_bootstrap_ci_5_minus_3": [
       0.1333,
-      0.2021
+      0.1979
     ],
     "paired_slots_5_minus_3": 0.1667,
-    "seed": 20290786
+    "seed": 20289677
   }
 }
