@@ -1,6 +1,6 @@
-# Project Emergence — Research Cycle 40
+# Project Emergence — Research Cycle 41
 
-Time (UTC): 2026-12-19T17:52:10+00:00
+Time (UTC): 2026-12-20T17:55:16+00:00
 
 Engine version: 2.3.1
 
@@ -10,18 +10,18 @@ Engine version: 2.3.1
 |---|---:|
 | reactive | 25.0% |
 | memory_only | 69.8% |
-| workspace | 91.9% |
-| workspace_no_goal | 33.3% |
+| workspace | 91.7% |
+| workspace_no_goal | 31.8% |
 | workspace_small | 69.8% |
 
 ## Bounded hypothesis
 
 - Origin: AI Research Director (API)
-- Hypothesis: Increasing memory capacity to 24 will improve the workspace architecture’s ability to retain and retrieve relevant information, leading to higher overall accuracy on the benchmark.
+- Hypothesis: Increasing memory capacity to 24 will improve overall accuracy by allowing the model to retain more contextual information, thereby enhancing performance on relational and revision tasks.
 - Intervention: `memory_capacity=24`
-- Unmodified workspace control: 91.9%
-- Intervened model: 99.5%
-- Difference: +7.5% (384 same-seed trials)
+- Unmodified workspace control: 91.7%
+- Intervened model: 99.7%
+- Difference: +8.1% (384 same-seed trials)
 
 ### Default workspace settings
 
@@ -40,7 +40,7 @@ Engine version: 2.3.1
 | 5 | 100.0% |
 
 - Paired slots 5 minus slots 3: +16.7%
-- Synthetic-case bootstrap 95% interval: [+13.5%, +20.2%]
+- Synthetic-case bootstrap 95% interval: [+13.5%, +19.8%]
 - Caveat: Capacity effects are expected on synthetically constructed multi-fact chains.
 
 ## Memory retention stress test (new)
@@ -59,11 +59,11 @@ Engine version: 2.3.1
 
 ## AI Critic
 
-The reported candidate accuracy (0.9948) exceeds the control (0.9193) by 0.0755, contradicting the hypothesis that higher memory capacity would only modestly improve accuracy. The per‑seed results show near‑perfect performance (1.0 or 0.9896) across all seeds, suggesting a ceiling effect or overfitting rather than a genuine capacity benefit. The stress‑suite metrics for memory_capacity_accuracy show a linear increase with capacity, but the absolute values are low (max 1.0 at 32) and the sample sizes per capacity are not reported, raising concerns about statistical power. Additionally, the control configuration includes a higher goal_weight (3.0) than the candidate, which could confound the comparison. The prediction of a mean accuracy drop to 0.8333 is inconsistent with the observed data, indicating a mis‑specification of the hypothesis or a misunderstanding of the metric definitions.
+The observed accuracy increase (0.0808) far exceeds the predicted 0.0833 drop, suggesting a mis‑statement in the hypothesis or a typographical error in the prediction. The control and candidate accuracies are derived from the same dataset (384 trials) but the candidate shows near‑perfect performance, raising concerns about overfitting or a change in evaluation criteria. The stress suite shows a monotonic improvement with memory capacity, but the step from 16 to 24 only yields a 0.1666 increase, not the proportional 0.0833 per 8‑unit increment implied by the hypothesis. Moreover, workspace capacity and memory capacity are confounded: the candidate uses a higher workspace capacity (3 slots) than the control, which could explain the performance gain. No statistical significance testing is reported, so the difference may be due to random variation. The candidate_per_seed values indicate that the model achieves perfect accuracy on most seeds, suggesting a potential ceiling effect rather than a genuine memory‑capacity benefit.
 
-Conclusion: The experiment does not provide convincing evidence that increasing memory capacity to 24 improves overall accuracy; instead, the data suggest a possible ceiling effect or confounding due to other hyperparameters. The observed improvements may be due to overfitting or measurement artifacts rather than genuine capacity gains.
+Conclusion: The data do not convincingly support the hypothesis that increasing memory capacity alone improves accuracy; confounding variables and lack of statistical analysis undermine the claim. The observed improvement may be due to other changes in the configuration or a measurement artifact.
 
-Next question: What statistical tests were performed to assess the significance of the accuracy difference, and how were the stress‑suite cases distributed across memory capacities?
+Next question: What statistical tests were performed to assess the significance of the accuracy difference, and how were workspace capacity and other hyperparameters controlled across the control and candidate runs?
 
 ## Limitations
 
@@ -72,4 +72,4 @@ Synthetic functional tests only. Not evidence of subjective consciousness or aut
 Generated benchmarks are capacity probes, not independent intelligence assessments.
 Model dialogue, if enabled, only proposes/reviews fixed experiments; it cannot edit or execute code.
 
-Audit digest: `1225409cdaad145e2eb6d1e611993da849489a56996f62d2e770a35824c3be8d`
+Audit digest: `775b8821758b6321e0fce0ae04f02dde45add20bd6a918ed58027be469adab96`

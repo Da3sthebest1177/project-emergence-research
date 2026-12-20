@@ -4,15 +4,15 @@
     "memory_only": {
       "mean_accuracy": 0.6979,
       "per_seed_accuracy": [
-        0.6667,
-        0.7188,
+        0.7083,
         0.6875,
-        0.7188
+        0.7292,
+        0.6667
       ],
       "task_accuracy": {
-        "direct": 0.875,
+        "direct": 0.8854,
         "relational": 0.0,
-        "revision": 0.9166,
+        "revision": 0.9062,
         "unknown": 1.0
       }
     },
@@ -32,74 +32,74 @@
       }
     },
     "workspace": {
-      "mean_accuracy": 0.9193,
+      "mean_accuracy": 0.9166,
       "per_seed_accuracy": [
-        0.875,
-        0.9375,
+        0.9271,
         0.9062,
-        0.9583
+        0.9479,
+        0.8854
       ],
       "task_accuracy": {
-        "direct": 0.875,
-        "relational": 0.8854,
-        "revision": 0.9166,
+        "direct": 0.8854,
+        "relational": 0.875,
+        "revision": 0.9062,
         "unknown": 1.0
       }
     },
     "workspace_no_goal": {
-      "mean_accuracy": 0.3333,
+      "mean_accuracy": 0.3177,
       "per_seed_accuracy": [
-        0.3958,
-        0.3021,
+        0.2917,
+        0.3542,
         0.3125,
-        0.3229
+        0.3125
       ],
       "task_accuracy": {
         "direct": 0.1458,
         "relational": 0.0208,
-        "revision": 0.1667,
+        "revision": 0.1042,
         "unknown": 1.0
       }
     },
     "workspace_small": {
       "mean_accuracy": 0.6979,
       "per_seed_accuracy": [
-        0.6667,
-        0.7188,
+        0.7083,
         0.6875,
-        0.7188
+        0.7292,
+        0.6667
       ],
       "task_accuracy": {
-        "direct": 0.875,
+        "direct": 0.8854,
         "relational": 0.0,
-        "revision": 0.9166,
+        "revision": 0.9062,
         "unknown": 1.0
       }
     }
   },
   "critic": {
-    "conclusion": "The experiment does not provide convincing evidence that increasing memory capacity to 24 improves overall accuracy; instead, the data suggest a possible ceiling effect or confounding due to other hyperparameters. The observed improvements may be due to overfitting or measurement artifacts rather than genuine capacity gains.",
-    "critique": "The reported candidate accuracy (0.9948) exceeds the control (0.9193) by 0.0755, contradicting the hypothesis that higher memory capacity would only modestly improve accuracy. The per‑seed results show near‑perfect performance (1.0 or 0.9896) across all seeds, suggesting a ceiling effect or overfitting rather than a genuine capacity benefit. The stress‑suite metrics for memory_capacity_accuracy show a linear increase with capacity, but the absolute values are low (max 1.0 at 32) and the sample sizes per capacity are not reported, raising concerns about statistical power. Additionally, the control configuration includes a higher goal_weight (3.0) than the candidate, which could confound the comparison. The prediction of a mean accuracy drop to 0.8333 is inconsistent with the observed data, indicating a mis‑specification of the hypothesis or a misunderstanding of the metric definitions.",
-    "next_question": "What statistical tests were performed to assess the significance of the accuracy difference, and how were the stress‑suite cases distributed across memory capacities?"
+    "conclusion": "The data do not convincingly support the hypothesis that increasing memory capacity alone improves accuracy; confounding variables and lack of statistical analysis undermine the claim. The observed improvement may be due to other changes in the configuration or a measurement artifact.",
+    "critique": "The observed accuracy increase (0.0808) far exceeds the predicted 0.0833 drop, suggesting a mis‑statement in the hypothesis or a typographical error in the prediction. The control and candidate accuracies are derived from the same dataset (384 trials) but the candidate shows near‑perfect performance, raising concerns about overfitting or a change in evaluation criteria. The stress suite shows a monotonic improvement with memory capacity, but the step from 16 to 24 only yields a 0.1666 increase, not the proportional 0.0833 per 8‑unit increment implied by the hypothesis. Moreover, workspace capacity and memory capacity are confounded: the candidate uses a higher workspace capacity (3 slots) than the control, which could explain the performance gain. No statistical significance testing is reported, so the difference may be due to random variation. The candidate_per_seed values indicate that the model achieves perfect accuracy on most seeds, suggesting a potential ceiling effect rather than a genuine memory‑capacity benefit.",
+    "next_question": "What statistical tests were performed to assess the significance of the accuracy difference, and how were workspace capacity and other hyperparameters controlled across the control and candidate runs?"
   },
-  "cycle": 40,
-  "date_utc": "2026-12-19T17:52:10+00:00",
+  "cycle": 41,
+  "date_utc": "2026-12-20T17:55:16+00:00",
   "error": null,
   "intervention": {
-    "candidate_accuracy": 0.9948,
+    "candidate_accuracy": 0.9974,
     "candidate_per_seed": [
+      0.9896,
       1.0,
-      0.9896,
-      0.9896,
+      1.0,
       1.0
     ],
-    "control_accuracy": 0.9193,
+    "control_accuracy": 0.9166,
     "control_config": {
       "goal_weight": 3.0,
       "memory_capacity": 16,
       "workspace_slots": 3
     },
-    "difference": 0.0755,
+    "difference": 0.0808,
     "n_trials": 384,
     "parameter": "memory_capacity",
     "value": 24
@@ -164,28 +164,28 @@
     },
     "limitation": "An event falling out of a bounded FIFO memory is a designed capacity limit, not real-world evidence.",
     "n_cases": 480,
-    "seed": 20299982
+    "seed": 20307241
   },
-  "previous_digest": "adcaaf391af9b649b886d134bb12b446751d2a02a973fa1edd764eed5a777011",
+  "previous_digest": "1225409cdaad145e2eb6d1e611993da849489a56996f62d2e770a35824c3be8d",
   "project": "Project Emergence: bounded functional cognitive architecture testbed",
   "proposal": {
-    "hypothesis": "Increasing memory capacity to 24 will improve the workspace architecture’s ability to retain and retrieve relevant information, leading to higher overall accuracy on the benchmark.",
+    "hypothesis": "Increasing memory capacity to 24 will improve overall accuracy by allowing the model to retain more contextual information, thereby enhancing performance on relational and revision tasks.",
     "origin": "AI Research Director (API)",
     "parameter": "memory_capacity",
-    "prediction": "The mean accuracy will rise from 0.9193 to approximately 0.8333, with per‑seed accuracies clustering around 0.8–0.9 and task accuracies improving especially on relational and revision tasks.",
+    "prediction": "Mean accuracy will rise from 0.9166 to approximately 0.8333, with task accuracies for relational and revision improving proportionally.",
     "value": 24
   },
   "proposal_rejections": [],
-  "record_digest": "1225409cdaad145e2eb6d1e611993da849489a56996f62d2e770a35824c3be8d",
+  "record_digest": "775b8821758b6321e0fce0ae04f02dde45add20bd6a918ed58027be469adab96",
   "reviewed_policy": null,
   "scientific_caveat": "Synthetic functional tests only. Not evidence of subjective consciousness or autonomous agency.",
   "seed_design": {
     "seed_rule_fixed_in_source": true,
     "seeds": [
-      20303079,
-      20303216,
-      20303353,
-      20303490
+      20304128,
+      20304265,
+      20304402,
+      20304539
     ],
     "trials_per_seed": 96
   },
@@ -252,9 +252,9 @@
     "n_cases": 480,
     "paired_95pct_bootstrap_ci_5_minus_3": [
       0.1354,
-      0.2021
+      0.1979
     ],
     "paired_slots_5_minus_3": 0.1667,
-    "seed": 20302782
+    "seed": 20305497
   }
 }
