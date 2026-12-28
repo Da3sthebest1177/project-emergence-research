@@ -1,6 +1,6 @@
-# Project Emergence — Research Cycle 48
+# Project Emergence — Research Cycle 49
 
-Time (UTC): 2026-12-27T18:35:17+00:00
+Time (UTC): 2026-12-28T23:30:19+00:00
 
 Engine version: 2.3.1
 
@@ -9,19 +9,19 @@ Engine version: 2.3.1
 | Ablation | Mean accuracy |
 |---|---:|
 | reactive | 25.0% |
-| memory_only | 70.0% |
-| workspace | 93.8% |
-| workspace_no_goal | 34.1% |
-| workspace_small | 70.0% |
+| memory_only | 68.5% |
+| workspace | 90.9% |
+| workspace_no_goal | 31.2% |
+| workspace_small | 68.5% |
 
 ## Bounded hypothesis
 
 - Origin: AI Research Director (API)
-- Hypothesis: Increasing memory capacity from 16 to 24 will improve the architecture’s ability to solve relational tasks, reflected in higher overall accuracy.
+- Hypothesis: Increasing memory capacity to 24 will improve relational task accuracy by enabling the model to store more intermediate relational representations, thereby reducing errors in relational reasoning.
 - Intervention: `memory_capacity=24`
-- Unmodified workspace control: 93.8%
-- Intervened model: 99.5%
-- Difference: +5.7% (384 same-seed trials)
+- Unmodified workspace control: 90.9%
+- Intervened model: 99.7%
+- Difference: +8.9% (384 same-seed trials)
 
 ### Default workspace settings
 
@@ -40,7 +40,7 @@ Engine version: 2.3.1
 | 5 | 100.0% |
 
 - Paired slots 5 minus slots 3: +16.7%
-- Synthetic-case bootstrap 95% interval: [+13.3%, +20.4%]
+- Synthetic-case bootstrap 95% interval: [+13.8%, +19.8%]
 - Caveat: Capacity effects are expected on synthetically constructed multi-fact chains.
 
 ## Memory retention stress test (new)
@@ -59,11 +59,11 @@ Engine version: 2.3.1
 
 ## AI Critic
 
-The reported 5.7% absolute accuracy gain (0.9375→0.9948) is impressive but derived from a single configuration change (memory_capacity=24) without controlling for other hyperparameters. The candidate accuracy is reported as a mean over 384 trials, yet the per‑seed values show only two distinct outcomes (0.9896 and 1.0), suggesting a deterministic or near‑deterministic behavior that may mask variability. The stress suite indicates that memory capacity alone improves performance on the memory_capacity_accuracy metric, but the workspace_capacity_accuracy also rises with higher workspace slots, implying that the observed gain could be due to a synergistic effect rather than memory alone. Moreover, the control and candidate setups differ only in memory_capacity, yet the candidate’s workspace_slots and goal_weight are not explicitly stated; if they differ, they could confound the result. The prediction of a 0.95 mean accuracy is far below the observed 0.9948, indicating the hypothesis was overly conservative or that the model behaves non‑linearly. Finally, the sample size of 384 trials is adequate, but the lack of statistical significance testing (e.g., confidence intervals, p‑values) prevents assessment of whether the improvement is robust.
+The reported accuracy jump from 0.9088 to 0.9974 is based on a single configuration change (memory_capacity=24) but the control and candidate share many other parameters (workspace_slots=3, goal_weight=3.0). The observed improvement could stem from random variation or from other uncontrolled factors such as seed effects, as the candidate_per_seed list shows one seed at 0.9896 and three at perfect 1.0. The stress suite shows a gradual increase in memory_capacity_accuracy, but the jump to 0.8333 at 24 is still far from the predicted 0.95. Without a broader sweep of memory capacities and multiple independent runs, the evidence for a causal link is weak. Additionally, the metric used (overall mean accuracy) conflates relational, direct, and revision tasks; the hypothesis specifically targets relational accuracy, yet the data do not isolate this component. The high variance in candidate_per_seed suggests possible overfitting or instability. Finally, the stress suite uses a limited number of cases (480) which may not capture edge cases where memory limits truly matter.
 
-Conclusion: The experiment suggests that increasing memory capacity can enhance overall accuracy, but the evidence is limited by potential confounds, lack of statistical validation, and unclear control of other parameters. The results are promising but not conclusive.
+Conclusion: The experiment provides suggestive but inconclusive evidence that increasing memory capacity improves performance. The observed gains could be due to chance or other confounds, and the predicted 0.95 accuracy is not reached. Further systematic testing is required before claiming a causal effect.
 
-Next question: What statistical tests were performed to confirm the significance of the accuracy improvement, and were other hyperparameters (e.g., workspace_slots, goal_weight) held constant across control and candidate runs?
+Next question: What additional experiments (e.g., varying memory_capacity across a finer grid, controlling for seed variability, isolating relational task accuracy) would you propose to strengthen causal inference?
 
 ## Limitations
 
@@ -72,4 +72,4 @@ Synthetic functional tests only. Not evidence of subjective consciousness or aut
 Generated benchmarks are capacity probes, not independent intelligence assessments.
 Model dialogue, if enabled, only proposes/reviews fixed experiments; it cannot edit or execute code.
 
-Audit digest: `04d2402cdedff77b6e5dd35f08adb36bdc172bfbebe5df0e68ed42138ae83dc7`
+Audit digest: `7df4fd0c444c6fcd8be4b7a5702aa4e8d3cfd73fc6c8c1a08629a89f70d98177`
