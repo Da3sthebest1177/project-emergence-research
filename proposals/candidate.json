@@ -1,0 +1,134 @@
+{
+  "candidate_mean_accuracy": 1.0,
+  "candidate_spec": {
+    "attention_policy": "goal_diversity",
+    "goal_weight": 4,
+    "memory_capacity": 24,
+    "memory_policy": "salience",
+    "workspace_slots": 4
+  },
+  "control_mean_accuracy": 0.9193,
+  "difference": 0.0807,
+  "generated_at_utc": "2027-01-01T20:59:53+00:00",
+  "hypothesis": "Using salience-based memory retention combined with goal-diversity attention will enhance relational reasoning performance compared to the baseline FIFO/goal-recency configuration.",
+  "limitations": [
+    "These are synthetic tasks; differences do not imply consciousness.",
+    "Experimental policy choices are restricted to preimplemented algorithms.",
+    "This is a proposal only; it must not be auto-merged or run against secrets.",
+    "The held-out generator is related to the training/test generator; no external validity is claimed."
+  ],
+  "origin": "AI design proposal (API)",
+  "per_seed": [
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.9375,
+        "brier_asserted": 0.044,
+        "by_task": {
+          "direct": 0.9583,
+          "relational": 0.875,
+          "revision": 0.9167,
+          "unknown": 1.0
+        },
+        "coverage": 0.6875,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 816241
+    },
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.9375,
+        "brier_asserted": 0.044,
+        "by_task": {
+          "direct": 0.9167,
+          "relational": 0.875,
+          "revision": 0.9583,
+          "unknown": 1.0
+        },
+        "coverage": 0.6875,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 816642
+    },
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.8854,
+        "brier_asserted": 0.0457,
+        "by_task": {
+          "direct": 0.9167,
+          "relational": 0.875,
+          "revision": 0.75,
+          "unknown": 1.0
+        },
+        "coverage": 0.6354,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 817043
+    },
+    {
+      "candidate": {
+        "accuracy": 1.0,
+        "by_task": {
+          "direct": 1.0,
+          "relational": 1.0,
+          "revision": 1.0,
+          "unknown": 1.0
+        },
+        "coverage": 0.75,
+        "false_assertions": 0
+      },
+      "control": {
+        "accuracy": 0.9167,
+        "brier_asserted": 0.0457,
+        "by_task": {
+          "direct": 0.8333,
+          "relational": 0.9167,
+          "revision": 0.9167,
+          "unknown": 1.0
+        },
+        "coverage": 0.6667,
+        "false_assertion_rate": 0.0,
+        "n": 96
+      },
+      "seed": 817444
+    }
+  ],
+  "prediction": "The candidate configuration will achieve a mean accuracy of at least 0.947 on the relational task, representing a 0.02 or greater improvement over the baseline mean accuracy of 0.9271.",
+  "research_cycle_evaluated": 53,
+  "warnings": []
+}
